@@ -1,0 +1,37 @@
+name: Lingo.Dev AI Localization
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'locales/en.json'
+      - '.lingo/config.json'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  localize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Lingo.Dev AI Localization
+        uses: lingodotdev/lingo.dev@@lingo.dev/compiler@0.4.16
+        with:
+          api-key: ${{ secrets.LINGO_API_KEY }}
+          pull-request: true
+          commit-message: 'feat: update translations via @LingoDotDev'
+          pull-request-title: 'feat: update translations via @LingoDotDev'
+          working-directory: '.'
+          process-own-commits: false
+          parallel: false
